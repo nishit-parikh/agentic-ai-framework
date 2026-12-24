@@ -1,0 +1,75 @@
+# Nmap 7.95 scan initiated Mon Sep  7 09:12:03 2026 as: nmap -sS -oG scan.gnmap 10.0.1.0/24
+Host: 10.0.1.1 (host-01.lab.local)	Status: Up
+Host: 10.0.1.1 (host-01.lab.local)	Ports: 110/open/tcp//pop3///	Ignored State: closed (999)
+Host: 10.0.1.2 (host-02.lab.local)	Status: Up
+Host: 10.0.1.2 (host-02.lab.local)	Ports: 22/open/tcp//ssh///, 443/open/tcp//https///	Ignored State: closed (998)
+Host: 10.0.1.3 (host-03.lab.local)	Status: Down
+Host: 10.0.1.4 (host-04.lab.local)	Status: Down
+Host: 10.0.1.5 (host-05.lab.local)	Status: Up
+Host: 10.0.1.5 (host-05.lab.local)	Ports: 22/filtered/tcp//ssh///, 8443/open/tcp//https-alt///	Ignored State: closed (998)
+Host: 10.0.1.6 (host-06.lab.local)	Status: Up
+Host: 10.0.1.6 (host-06.lab.local)	Ports: 110/open/tcp//pop3///, 443/open/tcp//https///, 5432/open/tcp//postgresql///, 6379/filtered/tcp//redis///	Ignored State: closed (996)
+Host: 10.0.1.7 (host-07.lab.local)	Status: Up
+Host: 10.0.1.7 (host-07.lab.local)	Ports: 143/open/tcp//imap///, 445/filtered/tcp//microsoft-ds///	Ignored State: closed (998)
+Host: 10.0.1.8 (host-08.lab.local)	Status: Up
+Host: 10.0.1.8 (host-08.lab.local)	Ports: 22/open/tcp//ssh///, 25/open/tcp//smtp///, 3389/open/tcp//ms-wbt-server///, 8443/open/tcp//https-alt///	Ignored State: closed (996)
+Host: 10.0.1.9 (host-09.lab.local)	Status: Up
+Host: 10.0.1.9 (host-09.lab.local)	Ports: 110/open/tcp//pop3///, 143/open/tcp//imap///, 6379/filtered/tcp//redis///, 8443/filtered/tcp//https-alt///	Ignored State: closed (996)
+Host: 10.0.1.10 (host-10.lab.local)	Status: Down
+Host: 10.0.1.11 (host-11.lab.local)	Status: Up
+Host: 10.0.1.11 (host-11.lab.local)	Ports: 25/open/tcp//smtp///, 53/closed/tcp//domain///, 445/open/tcp//microsoft-ds///, 8443/open/tcp//https-alt///	Ignored State: closed (996)
+Host: 10.0.1.12 (host-12.lab.local)	Status: Down
+Host: 10.0.1.13 (host-13.lab.local)	Status: Up
+Host: 10.0.1.13 (host-13.lab.local)	Ports: 80/open/tcp//http///, 3389/filtered/tcp//ms-wbt-server///	Ignored State: closed (998)
+Host: 10.0.1.14 (host-14.lab.local)	Status: Up
+Host: 10.0.1.14 (host-14.lab.local)	Ports: 25/open/tcp//smtp///, 3306/open/tcp//mysql///, 3389/open/tcp//ms-wbt-server///, 5432/open/tcp//postgresql///, 6379/open/tcp//redis///	Ignored State: closed (995)
+Host: 10.0.1.15 (host-15.lab.local)	Status: Up
+Host: 10.0.1.15 (host-15.lab.local)	Ports: 110/open/tcp//pop3///, 3306/closed/tcp//mysql///, 3389/open/tcp//ms-wbt-server///	Ignored State: closed (997)
+Host: 10.0.1.16 (host-16.lab.local)	Status: Down
+Host: 10.0.1.17 (host-17.lab.local)	Status: Up
+Host: 10.0.1.17 (host-17.lab.local)	Ports: 53/open/tcp//domain///, 110/closed/tcp//pop3///, 443/open/tcp//https///, 8443/open/tcp//https-alt///	Ignored State: closed (996)
+Host: 10.0.1.18 (host-18.lab.local)	Status: Up
+Host: 10.0.1.18 (host-18.lab.local)	Ports: 110/open/tcp//pop3///, 8080/open/tcp//http-proxy///, 8443/open/tcp//https-alt///	Ignored State: closed (997)
+Host: 10.0.1.19 (host-19.lab.local)	Status: Up
+Host: 10.0.1.19 (host-19.lab.local)	Ports: 22/open/tcp//ssh///, 53/open/tcp//domain///, 3306/open/tcp//mysql///	Ignored State: closed (997)
+Host: 10.0.1.20 (host-20.lab.local)	Status: Up
+Host: 10.0.1.20 (host-20.lab.local)	Ports: 53/closed/tcp//domain///, 6379/open/tcp//redis///	Ignored State: closed (998)
+Host: 10.0.1.21 (host-21.lab.local)	Status: Up
+Host: 10.0.1.21 (host-21.lab.local)	Ports: 443/closed/tcp//https///, 6379/filtered/tcp//redis///	Ignored State: closed (998)
+Host: 10.0.1.22 (host-22.lab.local)	Status: Down
+Host: 10.0.1.23 (host-23.lab.local)	Status: Up
+Host: 10.0.1.23 (host-23.lab.local)	Ports: 3389/open/tcp//ms-wbt-server///, 8443/open/tcp//https-alt///	Ignored State: closed (998)
+Host: 10.0.1.24 (host-24.lab.local)	Status: Up
+Host: 10.0.1.24 (host-24.lab.local)	Ports: 80/open/tcp//http///, 143/filtered/tcp//imap///, 445/open/tcp//microsoft-ds///, 5432/open/tcp//postgresql///, 6379/open/tcp//redis///	Ignored State: closed (995)
+Host: 10.0.1.25 (host-25.lab.local)	Status: Up
+Host: 10.0.1.25 (host-25.lab.local)	Ports: 25/open/tcp//smtp///, 110/open/tcp//pop3///, 143/open/tcp//imap///, 445/open/tcp//microsoft-ds///, 3389/filtered/tcp//ms-wbt-server///	Ignored State: closed (995)
+Host: 10.0.1.26 (host-26.lab.local)	Status: Up
+Host: 10.0.1.26 (host-26.lab.local)	Ports: 25/open/tcp//smtp///	Ignored State: closed (999)
+Host: 10.0.1.27 (host-27.lab.local)	Status: Up
+Host: 10.0.1.27 (host-27.lab.local)	Ports: 22/filtered/tcp//ssh///, 3306/filtered/tcp//mysql///, 8080/open/tcp//http-proxy///	Ignored State: closed (997)
+Host: 10.0.1.28 (host-28.lab.local)	Status: Down
+Host: 10.0.1.29 (host-29.lab.local)	Status: Up
+Host: 10.0.1.29 (host-29.lab.local)	Ports: 22/filtered/tcp//ssh///, 53/open/tcp//domain///, 8080/filtered/tcp//http-proxy///, 8443/open/tcp//https-alt///	Ignored State: closed (996)
+Host: 10.0.1.30 (host-30.lab.local)	Status: Up
+Host: 10.0.1.30 (host-30.lab.local)	Ports: 3306/open/tcp//mysql///	Ignored State: closed (999)
+Host: 10.0.1.31 (host-31.lab.local)	Status: Up
+Host: 10.0.1.31 (host-31.lab.local)	Ports: 22/open/tcp//ssh///, 53/open/tcp//domain///, 110/open/tcp//pop3///, 143/filtered/tcp//imap///, 3306/filtered/tcp//mysql///	Ignored State: closed (995)
+Host: 10.0.1.32 (host-32.lab.local)	Status: Up
+Host: 10.0.1.32 (host-32.lab.local)	Ports: 25/open/tcp//smtp///, 445/open/tcp//microsoft-ds///	Ignored State: closed (998)
+Host: 10.0.1.33 (host-33.lab.local)	Status: Up
+Host: 10.0.1.33 (host-33.lab.local)	Ports: 5432/open/tcp//postgresql///, 8080/filtered/tcp//http-proxy///	Ignored State: closed (998)
+Host: 10.0.1.34 (host-34.lab.local)	Status: Up
+Host: 10.0.1.34 (host-34.lab.local)	Ports: 25/open/tcp//smtp///, 80/open/tcp//http///, 143/open/tcp//imap///, 5432/filtered/tcp//postgresql///, 6379/open/tcp//redis///	Ignored State: closed (995)
+Host: 10.0.1.35 (host-35.lab.local)	Status: Up
+Host: 10.0.1.35 (host-35.lab.local)	Ports: 22/filtered/tcp//ssh///, 80/closed/tcp//http///, 443/open/tcp//https///, 6379/open/tcp//redis///, 8080/open/tcp//http-proxy///	Ignored State: closed (995)
+Host: 10.0.1.36 (host-36.lab.local)	Status: Up
+Host: 10.0.1.36 (host-36.lab.local)	Ports: 25/open/tcp//smtp///, 110/open/tcp//pop3///, 6379/open/tcp//redis///, 8443/filtered/tcp//https-alt///	Ignored State: closed (996)
+Host: 10.0.1.37 (host-37.lab.local)	Status: Up
+Host: 10.0.1.37 (host-37.lab.local)	Ports: 6379/open/tcp//redis///	Ignored State: closed (999)
+Host: 10.0.1.38 (host-38.lab.local)	Status: Up
+Host: 10.0.1.38 (host-38.lab.local)	Ports: 80/open/tcp//http///	Ignored State: closed (999)
+Host: 10.0.1.39 (host-39.lab.local)	Status: Up
+Host: 10.0.1.39 (host-39.lab.local)	Ports: 25/filtered/tcp//smtp///, 80/open/tcp//http///	Ignored State: closed (998)
+Host: 10.0.1.40 (host-40.lab.local)	Status: Up
+Host: 10.0.1.40 (host-40.lab.local)	Ports: 80/open/tcp//http///, 8080/open/tcp//http-proxy///, 8443/open/tcp//https-alt///	Ignored State: closed (997)
+# Nmap done at Mon Sep  7 09:14:41 2026 -- 40 IP addresses (33 hosts up) scanned in 158.20 seconds
