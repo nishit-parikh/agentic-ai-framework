@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Secrets / local config
+.env
+
+# Editor / OS
+*.swp
+.DS_Store
+
+# Recordings / scratch
+*.mp4
