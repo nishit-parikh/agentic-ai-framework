@@ -1,0 +1,4 @@
+Show me every Failed password line in auth.log, then tell me which source address has the most of them and how many it has.
+Which user names did 203.0.113.24 try in its Failed password lines, and how many times each?
+/fix Which user names did 203.0.113.42 try in its Failed password lines, and how many times each?
+Write two lines for an incident ticket about the address from my first question: its number of Failed password lines, and the user names it tried with their counts.
