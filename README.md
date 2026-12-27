@@ -1,6 +1,6 @@
 # Agentic AI Framework
 
-A from-scratch **agentic AI framework** in Python — no agent libraries, just the
+A from-scratch **agentic AI framework** in Python - no agent libraries, just the
 standard library and a model endpoint. It implements the hard parts of a
 production-style agent directly: a ReAct loop with context compaction, a
 provider-neutral model client with structured output and retries, persistent
@@ -41,29 +41,36 @@ that knows the provider, so any OpenAI-compatible endpoint works.
 
 ## Quickstart
 
-The core needs only Python 3 and an OpenAI-compatible endpoint:
+The core needs only Python 3 and **any OpenAI-compatible endpoint** (OpenAI,
+Azure OpenAI, OpenRouter, Together, Groq, a local server such as Ollama, LM Studio
+or vLLM - and Anthropic and Google both expose OpenAI-compatible endpoints too).
+There is no dependency on OpenAI itself. Point it at whichever provider you like
+by setting four env vars:
 
 ```
-export AGENT_API_BASE=https://your-endpoint/v1
-export AGENT_API_KEY=...
-export AGENT_MODEL=your-model
+export AGENT_API_BASE=https://your-provider/v1   # any OpenAI-compatible endpoint
+export AGENT_API_KEY=...                          # the key that provider issues (if any)
+export AGENT_MODEL=your-model                      # whichever model it serves
 # optional: AGENT_TIMEOUT (seconds), AGENT_MEMORY (memory file)
 
 python3 -m agent "Which source IP had the most failed SSH logins, and how many?" \
     --data 02-reasoning-loop/partA/data --tools run_shell --max-steps 6
 ```
 
-See each stage's README for its own commands. Stage 05 additionally needs
+The key is whatever your chosen provider requires - a local server may need none
+at all. See each stage's README for its own commands. Stage 05 additionally needs
 Playwright; the rest are standard-library only.
 
 ## Design notes
 
-- **Provider-neutral** — swap the endpoint with four env vars; nothing else
-  changes.
-- **Safe by construction** — a permission gate on shell actions, an origin lock
+- **Provider-neutral** - any OpenAI-compatible provider (OpenAI, OpenRouter,
+  Anthropic, Google, local servers, ...) works out of the box by setting four env
+  vars; any other API shape is a one-file change, since `agent/client.py` is the
+  only module that speaks to a provider.
+- **Safe by construction** - a permission gate on shell actions, an origin lock
   on the browser, atomic memory writes, and "stored facts are data, not
   instructions" guards against prompt injection.
-- **Bounded context** — clipping and windowing keep long runs inside the model's
+- **Bounded context** - clipping and windowing keep long runs inside the model's
   window instead of growing without limit.
-- **Verifiable** — outputs are checked against recomputed ground truth rather
+- **Verifiable** - outputs are checked against recomputed ground truth rather
   than trusted because the model claimed them.

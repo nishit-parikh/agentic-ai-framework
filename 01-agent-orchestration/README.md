@@ -9,14 +9,14 @@ every action and automated verification of what they produce.
 Two agents work at the same time in separate sessions on a small security
 log-analysis workload:
 
-- **Agent A** — parse an authentication log and report the source IPs with the
+- **Agent A** - parse an authentication log and report the source IPs with the
   most failed SSH password attempts.
-- **Agent B** — parse an `nmap` scan, report the open ports, then assemble a
+- **Agent B** - parse an `nmap` scan, report the open ports, then assemble a
   combined JSON report.
 
 Each agent is given only a **task brief** (`tasks/`) and a shared set of
 operating rules (`AGENTS.md`). From there it plans, writes code, runs it, checks
-its own output, and signals completion — without further instruction.
+its own output, and signals completion - without further instruction.
 
 ## How it works
 
@@ -26,7 +26,7 @@ its own output, and signals completion — without further instruction.
   until the action is explicitly allowed, so every side effect is visible and
   approved.
 - **Mailbox hand-off.** When an agent finishes, it writes a structured status
-  message to `mailbox/` instead of waiting on a human — a simple, auditable
+  message to `mailbox/` instead of waiting on a human - a simple, auditable
   contract between agents.
 - **Automated verification.** `check.py` recomputes the expected answers
   directly from the raw inputs (`auth.log`, `scan.gnmap`) and compares them to
