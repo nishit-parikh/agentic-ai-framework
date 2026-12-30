@@ -1,0 +1,2 @@
+What is the status of git-02, and which CVE is its note about?
+The patch for git-02 went in this morning, so its status is now patched. Remember that.

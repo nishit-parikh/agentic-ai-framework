@@ -1,0 +1,2 @@
+Which note is about a pipeline step that reads the credentials of other jobs, and what was done about it?
+What is the status of git-02?

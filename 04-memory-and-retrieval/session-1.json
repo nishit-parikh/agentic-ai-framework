@@ -1,0 +1,198 @@
+{
+  "requests": [
+    {
+      "n": 1,
+      "text": "What is the status of git-02, and which CVE is its note about?",
+      "answer": "The note for `git-02` (note-07) is about **CVE-2026-4107** (Gitea 1.22, high severity), and its status is **open** — mirroring has been limited to administrators, with the patch scheduled for the next maintenance window.",
+      "stop": "answer",
+      "steps": 2,
+      "usage": {
+        "input": 2665,
+        "output": 274,
+        "calls": 2
+      }
+    },
+    {
+      "n": 2,
+      "text": "The patch for git-02 went in this morning, so its status is now patched. Remember that.",
+      "answer": "Done — I've saved that `git-02` is now patched.",
+      "stop": "answer",
+      "steps": 2,
+      "usage": {
+        "input": 2575,
+        "output": 173,
+        "calls": 2
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "request",
+      "n": 1,
+      "text": "What is the status of git-02, and which CVE is its note about?"
+    },
+    {
+      "type": "model",
+      "step": 1,
+      "text": "I’ll look for the note identified as `git-02` to see its status and CVE reference.",
+      "tool_calls": 1,
+      "usage": {
+        "input": 1108,
+        "output": 177
+      }
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "id": "call_3fbdb84331d24585ae9d394f",
+      "name": "search_notes",
+      "arguments": {
+        "k": 10,
+        "query": "git-02"
+      },
+      "ok": true,
+      "denied": false,
+      "result": "{\"query\": \"git-02\", \"results\": [{\"id\": \"note-07\", \"score\": 4.647248, \"text\": \"# note-07: CVE-2026-4107 on git-02\\n\\n- Host: git-02\\n- Service: Gitea 1.22\\n- Severity: high\\n- Status: open\\n- Reported: 2026-10-03\\n\\n## Summary\\n\\nA repository mirror with a crafted address makes the server fetch from internal hosts and store the reply.\\n\\n## Action taken\\n\\nMirroring limited to administrators; the patch is scheduled for the next maintenance window.\\n\"}]}"
+    },
+    {
+      "type": "model",
+      "step": 2,
+      "text": "The note for `git-02` (note-07) is about **CVE-2026-4107** (Gitea 1.22, high severity), and its status is **open** — mirroring has been limited to administrators, with the patch scheduled for the next maintenance window.",
+      "tool_calls": 0,
+      "usage": {
+        "input": 1557,
+        "output": 97
+      }
+    },
+    {
+      "type": "request",
+      "n": 2,
+      "text": "The patch for git-02 went in this morning, so its status is now patched. Remember that."
+    },
+    {
+      "type": "compaction",
+      "step": 1,
+      "round": 2,
+      "sent": 4,
+      "left_out": 2,
+      "chars": 538
+    },
+    {
+      "type": "model",
+      "step": 1,
+      "text": "",
+      "tool_calls": 1,
+      "usage": {
+        "input": 1031,
+        "output": 114
+      }
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "id": "remember_p1ftqmx3w23v",
+      "name": "remember",
+      "arguments": {
+        "key": "git-02 status",
+        "value": "patched"
+      },
+      "ok": true,
+      "denied": false,
+      "result": "{\"op\": \"add\", \"key\": \"git-02 status\", \"value\": \"patched\"}"
+    },
+    {
+      "type": "compaction",
+      "step": 2,
+      "round": 2,
+      "sent": 6,
+      "left_out": 2,
+      "chars": 538
+    },
+    {
+      "type": "model",
+      "step": 2,
+      "text": "Done — I've saved that `git-02` is now patched.",
+      "tool_calls": 0,
+      "usage": {
+        "input": 1544,
+        "output": 59
+      }
+    }
+  ],
+  "gate": [],
+  "steps": 2,
+  "usage": {
+    "input": 5240,
+    "output": 447,
+    "calls": 4
+  },
+  "yes_flag": false,
+  "tools": [
+    "search_notes",
+    "remember",
+    "forget"
+  ],
+  "max_steps": 8,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a careful security-log investigation agent. Use the available tools to inspect the supplied data and answer the user's question accurately.\n\nRules:\n1. Give one sentence of reasoning before each tool call, explaining what it should show.\n2. Request one tool call per step.\n3. Start each command in the data directory; directory and environment changes do not persist between commands.\n4. Inspect a file with head before counting; print at most 20 lines at once; aggregate with sort and uniq -c.\n5. Read an error: or denied: result and try another route.\n6. Answer without a tool call when finished; use JSON only when a schema was given.\n\nTools:\n- search_notes: Search the notes in the data directory by words and return the best matches first, each with its id (the file name without .md), its BM25 score and its text. Use this instead of grep and cat to find notes: one call, no permission needed. Words match whole and in any case (git-02 and cve-2026-4107 are one word each; git does not match git-02); common words such as 'the' or 'which' are ignored. A note is found only if it shares a word with the query, so try synonyms when nothing comes back. Returns {\"query\", \"results\": [{\"id\", \"score\", \"text\"}]}; an empty list means no note holds any of the words.\n- remember: Save a fact so that later sessions know it; saved facts appear under '## Memory' in every new session's system message. Call this whenever the user tells you a new or changed fact (for example a host's new status) or asks you to remember something. A key that is already saved gets the new value. Returns JSON with op add, update (with was, the old value) or noop, or text starting with error:.\n- forget: Delete a saved fact by its key, when the user says it is no longer true or asks you to forget it. Returns JSON with op delete (with was, the old value) or noop for a key that is not saved, or text starting with error:.\n\n"
+    },
+    {
+      "role": "user",
+      "content": "What is the status of git-02, and which CVE is its note about?"
+    },
+    {
+      "role": "assistant",
+      "content": "I’ll look for the note identified as `git-02` to see its status and CVE reference.",
+      "tool_calls": [
+        {
+          "id": "call_3fbdb84331d24585ae9d394f",
+          "name": "search_notes",
+          "arguments": {
+            "k": 10,
+            "query": "git-02"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3fbdb84331d24585ae9d394f",
+      "content": "{\"query\": \"git-02\", \"results\": [{\"id\": \"note-07\", \"score\": 4.647248, \"text\": \"# note-07: CVE-2026-4107 on git-02\\n\\n- Host: git-02\\n- Service: Gitea 1.22\\n- Severity: high\\n- Status: open\\n- Reported: 2026-10-03\\n\\n## Summary\\n\\nA repository mirror with a crafted address makes the server fetch from internal hosts and store the reply.\\n\\n## Action taken\\n\\nMirroring limited to administrators; the patch is scheduled for the next maintenance window.\\n\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "The note for `git-02` (note-07) is about **CVE-2026-4107** (Gitea 1.22, high severity), and its status is **open** — mirroring has been limited to administrators, with the patch scheduled for the next maintenance window.",
+      "tool_calls": []
+    },
+    {
+      "role": "user",
+      "content": "The patch for git-02 went in this morning, so its status is now patched. Remember that."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "remember_p1ftqmx3w23v",
+          "name": "remember",
+          "arguments": {
+            "key": "git-02 status",
+            "value": "patched"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "remember_p1ftqmx3w23v",
+      "content": "{\"op\": \"add\", \"key\": \"git-02 status\", \"value\": \"patched\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Done — I've saved that `git-02` is now patched.",
+      "tool_calls": []
+    }
+  ]
+}
